@@ -1,0 +1,31 @@
+const express = require("express");
+const router = express.Router();
+
+const deviceController = require("../../controllers/device.controller");
+
+const authMiddleware = require("../../middlewares/auth.middleware");
+const roleMiddleware = require("../../middlewares/role.middleware");
+
+// Superadmin & admin can create device
+router.post(
+  "/",
+  authMiddleware,
+  roleMiddleware("superadmin", "admin"),
+  deviceController.createDevice
+);
+
+router.get(
+  "/",
+  authMiddleware,
+  deviceController.getDevices
+);
+
+router.patch(
+  "/:id",
+  authMiddleware,
+  deviceController.updateDevice
+);
+
+
+
+module.exports = router;
