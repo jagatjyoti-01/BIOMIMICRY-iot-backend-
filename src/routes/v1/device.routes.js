@@ -26,6 +26,12 @@ router.patch(
   deviceController.updateDevice
 );
 
+router.get(
+  "/my-devices",
+  authMiddleware,
+   deviceController.getDeviceByUserId
+);
+
 
 
 module.exports = router;

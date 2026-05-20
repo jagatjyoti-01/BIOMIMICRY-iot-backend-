@@ -74,6 +74,23 @@ const getSensorAnalytics =
 };
 
 
+const getSensorDataByDeviceId =
+  async (deviceId) => {
+
+    return await SensorData.findAll({
+
+      where: {
+        deviceId,
+      },
+
+      order: [
+        ["createdAt", "DESC"],
+      ],
+
+    });
+
+};
+
 
 
 
@@ -82,5 +99,6 @@ module.exports = {
   getSensorData,
   getLatestData,
   getSensorAnalytics,
+  getSensorDataByDeviceId,
 
 };

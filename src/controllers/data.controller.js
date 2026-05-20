@@ -70,10 +70,47 @@ const getSensorAnalytics =
 
   };
 
+  
+const getSensorDataByDeviceId =
+  async (req, res) => {
+
+    try {
+
+      const { deviceId } =
+        req.params;
+
+      const data =
+        await dataService.getSensorDataByDeviceId(
+          deviceId
+        );
+
+      res.json({
+
+        message:
+          "Device sensor data fetched",
+
+        data,
+
+      });
+
+    } catch (error) {
+
+      res.status(500).json({
+
+        message:
+          error.message,
+
+      });
+
+    }
+
+};
+
 
 module.exports = {
   receiveData,
   getData,
   getLatestData,
   getSensorAnalytics,
+  getSensorDataByDeviceId
 };
