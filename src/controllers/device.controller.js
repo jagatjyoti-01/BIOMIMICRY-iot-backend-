@@ -65,9 +65,50 @@ const updateDevice = async (req, res) => {
 };
 
 
+const getDeviceByUserId = async (req, res) => async (req, res) => {
+
+    try {
+
+      const userId =
+        req.user.id;
+
+      const devices =
+        await db.Device.findAll({
+
+          where: {
+            userId,
+          },
+
+        });
+
+      res.json({
+
+        message:
+          "My devices fetched",
+
+        data: devices,
+
+      });
+
+    } catch (error) {
+
+      res.status(500).json({
+
+        message:
+          error.message,
+
+      });
+
+    }
+  }
+
+
+
 
 module.exports = {
   createDevice,
   getDevices,
   updateDevice,
+  getDeviceByUserId
+ 
 };

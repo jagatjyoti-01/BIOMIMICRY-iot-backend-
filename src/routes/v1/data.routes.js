@@ -12,4 +12,9 @@ router.get(
   dataController.getSensorAnalytics
 );
 
+router.get(
+  "/device/:deviceId",
+  dataController.getSensorDataByDeviceId
+);
+
 module.exports = router;

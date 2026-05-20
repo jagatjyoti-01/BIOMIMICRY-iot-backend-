@@ -2,7 +2,7 @@
   "development": {
     "username": "root",
     "password": "Jagat@@9988",
-    "database": "testiot",
+    "database": "biomimicry-iot",
     "host": "127.0.0.1",
     "dialect": "mysql"
   },
