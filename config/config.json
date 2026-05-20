@@ -1,9 +1,9 @@
 {
   "development": {
-    "username": "root",
-    "password": "Jagat@@9988",
-    "database": "testiot",
-    "host": "127.0.0.1",
+    "username": "admin",
+    "password": "Puspak2004",
+    "database": "test",
+    "host": "database-1.cxiasaco6euv.ap-south-1.rds.amazonaws.com",
     "dialect": "mysql"
   },
   "test": {
