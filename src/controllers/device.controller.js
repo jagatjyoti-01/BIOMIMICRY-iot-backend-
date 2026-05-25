@@ -1,4 +1,5 @@
 const deviceService = require("../services/device.service");
+const db = require("../models");
 
 const createDevice = async (req, res) => {
   try {
@@ -11,6 +12,7 @@ const createDevice = async (req, res) => {
       data: device,
     });
   } catch (error) {
+    
     console.log(error);
 
     res.status(500).json({
@@ -65,10 +67,11 @@ const updateDevice = async (req, res) => {
 };
 
 
-const getDeviceByUserId = async (req, res) => async (req, res) => {
+const getDeviceByUserId = async (req, res) => {
 
     try {
 
+      console.log('user idd', req.user.id);
       const userId =
         req.user.id;
 
@@ -76,10 +79,11 @@ const getDeviceByUserId = async (req, res) => async (req, res) => {
         await db.Device.findAll({
 
           where: {
-            userId,
+            userId
           },
 
         });
+        console.log("device",devices)
 
       res.json({
 
@@ -91,6 +95,7 @@ const getDeviceByUserId = async (req, res) => async (req, res) => {
       });
 
     } catch (error) {
+       console.log(error);
 
       res.status(500).json({
 

@@ -1,7 +1,9 @@
+
 const { SensorData, Sequelize } =
   require("../models");
 
 const saveSensorData = async (data) => {
+  console.log(data)
   return await SensorData.create(data);
 };
 

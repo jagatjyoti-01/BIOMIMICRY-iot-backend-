@@ -6,9 +6,27 @@ const deviceIds = [
 
   "IND-OD-7777",
 
-  "IND-OD-77877",
+  "IND-OD-77776",
 
 ];
+
+// ================= RANDOM NUMBER FUNCTION =================
+
+const randomNumber = (
+  min,
+  max,
+  decimal = 2
+) => {
+
+  return Number(
+    (
+      Math.random() *
+      (max - min) +
+      min
+    ).toFixed(decimal)
+  );
+
+};
 
 // ================= SEND RANDOM DATA =================
 
@@ -17,6 +35,7 @@ setInterval(async () => {
   try {
 
     // RANDOM DEVICE
+
     const randomDevice =
 
       deviceIds[
@@ -26,19 +45,52 @@ setInterval(async () => {
         )
       ];
 
-    // RANDOM FLOW
+    // ================= SENSOR VALUES =================
+
     const flow =
-      (
-        Math.random() * 10
-      ).toFixed(2);
+      randomNumber(1, 10);
 
-    // RANDOM VOLUME
     const volume =
-      (
-        Math.random() * 500
-      ).toFixed(2);
+      randomNumber(50, 500);
 
-    // PAYLOAD
+    const cumulativeVolume =
+      randomNumber(
+        1000,
+        5000
+      );
+
+    const ph =
+      randomNumber(
+        6.5,
+        8.5
+      );
+
+    const cod =
+      randomNumber(
+        100,
+        500
+      );
+
+    const bod =
+      randomNumber(
+        50,
+        300
+      );
+
+    const turbidity =
+      randomNumber(
+        1,
+        20
+      );
+
+    const powerConsumption =
+      randomNumber(
+        0.5,
+        10
+      );
+
+    // ================= PAYLOAD =================
+
     const payload = {
 
       deviceId:
@@ -48,16 +100,29 @@ setInterval(async () => {
 
       volume,
 
+      cumulativeVolume,
+
+      ph,
+
+      cod,
+
+      bod,
+
+      turbidity,
+
+      powerConsumption,
+
       timestamp:
         new Date(),
 
     };
 
-    // API CALL
+    // ================= API CALL =================
+
     const response =
       await axios.post(
 
-        "https://api.bioindication.in/api/v1/data",
+        "http://localhost:5000/api/v1/data",
 
         payload
       );
