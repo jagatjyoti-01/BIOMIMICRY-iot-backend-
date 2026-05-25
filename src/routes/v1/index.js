@@ -7,7 +7,8 @@ const userRoutes = require("./user.routes");
 const deviceRoutes = require("./device.routes");
 const dashboardRoutes = require("./dashboard.routes");
 const permissionRoutes = require("./permission.routes");
-
+const reportRoutes =
+  require("./report.routes");
 
 
 
@@ -22,4 +23,5 @@ router.use("/devices", deviceRoutes);
 
 router.use("/permissions", permissionRoutes);
 router.use("/dashboard", dashboardRoutes);
+router.use("/reports", reportRoutes);
 module.exports = router;

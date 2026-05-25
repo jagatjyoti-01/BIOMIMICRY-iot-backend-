@@ -4,6 +4,8 @@ const db = require("../models");
 
 
 const createDevice = async (data) => {
+
+  console.log('crete device',data)
   const deviceSecret = uuidv4();
 
   return await db.Device.create({
