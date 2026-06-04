@@ -32,6 +32,12 @@ router.get(
    deviceController.getDeviceByUserId
 );
 
+router.delete(
+  "/:id",
+  authMiddleware,
+  deviceController.deleteDevice
+);
+
 
 
 module.exports = router;

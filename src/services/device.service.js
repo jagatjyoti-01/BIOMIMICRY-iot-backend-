@@ -62,8 +62,23 @@ const updateDevice = async (id, data) => {
 
   return device;
 };
+
+const deleteDevice = async (id) => {
+  const device = await db.Device.findByPk(id);
+
+  if (!device) {
+    throw new Error("Device not found");
+  }
+
+  await device.destroy();
+
+  return { message: "Device deleted successfully" };
+};
+
+
 module.exports = {
   createDevice,
   getDevices,
   updateDevice,
+  deleteDevice,
 };

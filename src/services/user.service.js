@@ -71,10 +71,25 @@ const updateUserAccess = async (id, data) => {
   return user;
 };
 
+const deleteUser = async (id) => {
+  const user = await User.findByPk(id);
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  await user.destroy();
+
+  return { message: "User deleted successfully" };
+};
+
+
+
 
 module.exports = {
   createUser,
   updateUser,
   getUsers,
   updateUserAccess,
+  deleteUser,
 };

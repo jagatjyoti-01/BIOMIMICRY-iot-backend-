@@ -37,4 +37,11 @@ router.patch(
   userController.updateUserAccess
 );
 
+router.delete(
+  "/:id",
+  authMiddleware,
+  roleMiddleware("superadmin"),
+  userController.deleteUser
+);
+
 module.exports = router;

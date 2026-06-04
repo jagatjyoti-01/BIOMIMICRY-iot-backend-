@@ -70,9 +70,20 @@ const updateUserAccess = async (req, res) => {
   }
 };
 
+const deleteUser = async (req, res) => {
+  try {
+    const result = await userService.deleteUser(req.params.id);
+    res.json(result);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({  message: error.message });
+  } 
+};
+
 module.exports = {
   createUser,
   updateUser,
    getUsers,
    updateUserAccess,
+   deleteUser
 };

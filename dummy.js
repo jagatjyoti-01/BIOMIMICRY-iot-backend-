@@ -6,7 +6,7 @@ const deviceIds = [
 
   "IND-OD-7777",
 
-  "IND-OD-77776",
+  "IND-OD-7755",
 
 ];
 

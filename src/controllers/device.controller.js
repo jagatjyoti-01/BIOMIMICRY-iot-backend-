@@ -108,12 +108,22 @@ const getDeviceByUserId = async (req, res) => {
   }
 
 
+  const deleteDevice = async (req, res) => {
+  try {
+    const device = await deviceService.deleteDevice(req.params.id);
+    res.json(device);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: error.message });
+  }
+};
+
 
 
 module.exports = {
   createDevice,
   getDevices,
   updateDevice,
-  getDeviceByUserId
- 
+  getDeviceByUserId,
+ deleteDevice
 };
