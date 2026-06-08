@@ -21,11 +21,11 @@ router.patch(
   userController.updateUser
 );
 
-
+//add also admin
 router.get(
   "/",
   authMiddleware,
-  roleMiddleware("superadmin"),
+  roleMiddleware("superadmin" ,"admin"),
   userController.getUsers
 );
 
