@@ -3,7 +3,13 @@ const { SensorData, Sequelize } =
   require("../models");
 
 const saveSensorData = async (data) => {
-  console.log(data)
+
+  if (data.cumulativePower !== undefined) {
+    data.flow = data.cumulativePower;
+  }
+
+  console.log("data is",data);
+
   return await SensorData.create(data);
 };
 

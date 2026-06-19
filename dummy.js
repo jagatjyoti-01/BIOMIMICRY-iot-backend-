@@ -47,7 +47,7 @@ setInterval(async () => {
 
     // ================= SENSOR VALUES =================
 
-    const flow =
+    const cumulativePower =
       randomNumber(1, 10);
 
     const volume =
@@ -96,7 +96,7 @@ setInterval(async () => {
       deviceId:
         randomDevice,
 
-      flow,
+      cumulativePower,
 
       volume,
 
