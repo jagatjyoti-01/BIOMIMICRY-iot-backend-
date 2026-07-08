@@ -6,6 +6,8 @@ const deviceController = require("../../controllers/device.controller");
 const authMiddleware = require("../../middlewares/auth.middleware");
 const roleMiddleware = require("../../middlewares/role.middleware");
 
+
+
 // Superadmin & admin can create device
 router.post(
   "/",
@@ -37,6 +39,8 @@ router.delete(
   authMiddleware,
   deviceController.deleteDevice
 );
+
+
 
 
 

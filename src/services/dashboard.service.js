@@ -2,6 +2,8 @@ const db = require("../models");
 
 const getDashboardStats = async () => {
 
+  console.log("Dashboard API called");
+
   // TOTAL USERS
   const totalUsers =
     await db.User.count();

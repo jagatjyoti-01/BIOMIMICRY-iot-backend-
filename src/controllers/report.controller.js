@@ -7,7 +7,7 @@ const reportService =
 
 const getSensorReport =
   async (req, res) => {
-
+console.log("getSensorReport called with query:", req.query);
     try {
 
       const {

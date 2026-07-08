@@ -2,10 +2,35 @@ const dataService = require("../services/data.service");
 
 const receiveData = async (req, res) => {
   try {
+
+    console.log("header",req.headers)
+
+    console.log("KEY:", process.env.IOT_API_KEY);
+
+    console.log(
+  "Received:",
+  req.headers["x-api-key"]
+);
+
+console.log(
+  "Expected:",
+  process.env.IOT_API_KEY
+);
+
+     const apiKey =req.headers["x-api-key"];
+
+     if (
+      apiKey !==process.env.IOT_API_KEY
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid API Key",
+      });
+    }
     const savedData = await dataService.saveSensorData(req.body);
 
     res.status(201).json({
-      message: "Data received successfully",
+      message: "Data received successfullyyy",
       data: savedData,
     });
   } catch (error) {
@@ -107,10 +132,40 @@ const getSensorDataByDeviceId =
 };
 
 
+const importSensorData = async (req, res) => {
+
+    try {
+
+        if (!req.file) {
+            return res.status(400).json({
+                success: false,
+                message: "Please upload an Excel file."
+            });
+        }
+
+        const result = await dataService.importExcel(req.file);
+
+        return res.json(result);
+
+    } catch (err) {
+
+        console.log(err);
+
+        return res.status(500).json({
+            success: false,
+            message: err.message
+        });
+
+    }
+
+};
+
+
 module.exports = {
   receiveData,
   getData,
   getLatestData,
   getSensorAnalytics,
-  getSensorDataByDeviceId
+  getSensorDataByDeviceId,
+  importSensorData,
 };

@@ -1,3 +1,4 @@
+require("dotenv").config();
 const axios = require("axios");
 
 // ================= DEVICE IDS =================
@@ -119,13 +120,18 @@ setInterval(async () => {
 
     // ================= API CALL =================
 
-    const response =
-      await axios.post(
-
-        "http://localhost:5000/api/v1/data",
-
-        payload
-      );
+   const response = await axios({
+  method: "post",
+  url: "http://localhost:5000/api/v1/data",
+  headers: {
+    "x-api-key": "gyfd5tyuouiuyftfyguh",
+    "Content-Type": "application/json",
+  },
+  data: payload,
+});
+          
+        
+    
 
     console.log(
       "✅ Data Sent:",
@@ -141,4 +147,4 @@ setInterval(async () => {
 
   }
 
-}, 1000);
+}, 60000);
